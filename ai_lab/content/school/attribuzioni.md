@@ -1,6 +1,6 @@
 # Fonti, attribuzioni e licenze
 
-Questo sito è una **traduzione italiana e riorganizzazione didattica dei corsi originali Kaggle Learn**, a cura di **AI Lab**, progetto scolastico indipendente. La riorganizzazione riguarda presentazione, navigazione e accesso ai materiali; le lezioni conservano integralmente il contenuto dei notebook sorgente. Non è una piattaforma ufficiale Kaggle e non rilascia attestati Kaggle.
+Questo sito è una **traduzione italiana e riorganizzazione didattica dei corsi originali Kaggle Learn**, per uso didattico. La riorganizzazione riguarda presentazione, navigazione e accesso ai materiali; le lezioni conservano integralmente il contenuto dei notebook sorgente. Non è una piattaforma ufficiale Kaggle e non rilascia attestati Kaggle.
 
 ## Materiali Kaggle
 
@@ -10,15 +10,15 @@ Il repository originale usa **Apache License 2.0**. La [licenza completa](LICENS
 
 I metadati originali attribuiscono il corso Machine Learning a **Dan Becker**, con contributi di **Alexis Cook**, e Intro to Deep Learning a **Ryan Holbrook**. Il corso storico Deep Learning è attribuito a Dan Becker, con materiali TPU di Ryan Holbrook. Le pagine collegano i file di provenienza e ne conservano i riferimenti.
 
-Le traduzioni italiane AI Lab riportano integralmente i testi disponibili nei notebook sorgente, conservando spiegazioni, esempi, domande, figure e riferimenti nell’ordine originale. Il riferimento è la versione registrata nell’inventario. Le note sull’ambiente locale o Colab sono aggiunte separate e identificate come AI Lab. Sono tradotti anche i commenti didattici; istruzioni Python, identificatori e API restano invariati. I video esterni non sono tradotti.
+Le traduzioni italiane riportano integralmente i testi disponibili nei notebook sorgente, conservando spiegazioni, esempi, domande, figure e riferimenti nell’ordine originale. Il riferimento è la versione registrata nell’inventario. Le note sull’ambiente locale o Colab sono aggiunte separate e identificate come. Sono tradotti anche i commenti didattici; istruzioni Python, identificatori e API restano invariati. I video esterni non sono tradotti.
 
 ## Introduzione all’IA
 
-La pagina [Alla scoperta dell’IA](introduzione-ia.html) è un percorso originale AI Lab, ispirato alle lezioni introduttive di [Microsoft ML for Beginners](https://github.com/microsoft/ML-For-Beginners). La linea del tempo illustrata in inglese è di **Tomomi Imura**, tratta dalla [lezione originale sulla storia](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/2-history-of-ML/README.md); e le altre due illustrazioni della stessa autrice sono riprodotte senza modifiche dal repository Microsoft, con [licenza CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), come specificato nella [cartella originale degli sketchnote](https://github.com/microsoft/ML-For-Beginners/tree/main/sketchnotes). L’infografica di Jen Looper è conservata nella lezione Microsoft, con [licenza MIT del repository](assets/intro/LICENSE-Microsoft.txt); lo schema a cerchi è originale AI Lab. Le due lezioni complete sono traduzioni adattate dal progetto Microsoft, licenza MIT; conservano l’avviso della traduzione automatica originale e le note AI Lab distinguono il nostro percorso. Le altre fonti sono collegate nella pagina e non sono riprodotte.
+Le lezioni introduttive sono traduzioni adattate dal progetto [Microsoft ML for Beginners](https://github.com/microsoft/ML-For-Beginners), distribuito con [licenza MIT](assets/intro/LICENSE-Microsoft.txt); si basano su traduzioni automatiche riviste e sono state rielaborate per questo percorso. La linea del tempo nella lezione sulla storia è di **Tomomi Imura**, tratta dalla [lezione originale](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/2-history-of-ML/README.md) e distribuita con [licenza CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), come specificato nella [cartella originale degli sketchnote](https://github.com/microsoft/ML-For-Beginners/tree/main/sketchnotes). L’infografica di Jen Looper è conservata nella lezione Microsoft.
 
-## Materiale originale AI Lab
+## Materiale originale
 
-Programma, guide ai progetti, notebook scolastici, strumenti e interfaccia sono nuovi materiali del progetto e sono distribuiti con **Apache-2.0**, come indicato in `ai_lab/LICENSE`. I dataset sintetici sono generati dal codice originale AI Lab e non rappresentano persone, immobili o specie reali.
+Programma, guide ai progetti, notebook scolastici, strumenti e interfaccia sono nuovi materiali del progetto e sono distribuiti con **Apache-2.0**, come indicato in `ai_lab/LICENSE`. I dataset sintetici sono generati dal codice originale e non rappresentano persone, immobili o specie reali.
 
 ## Immagini, video e dataset esterni
 

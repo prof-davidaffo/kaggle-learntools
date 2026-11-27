@@ -1,6 +1,6 @@
 # Progetto: riconoscere cifre scritte a mano
 
-**Livello intermedio · CPU · scikit-learn · materiale originale AI Lab.**
+**Livello intermedio · CPU · scikit-learn · materiale originale.**
 
 ## Descrizione e obiettivi
 

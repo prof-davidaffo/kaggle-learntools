@@ -1,6 +1,6 @@
 # Progetto: sentiment di brevi recensioni
 
-**Livello intermedio · CPU · scikit-learn · materiale originale AI Lab.**
+**Livello intermedio · CPU · scikit-learn · materiale originale.**
 
 ## Descrizione e obiettivi
 
@@ -8,7 +8,7 @@ Classificare un breve testo come positivo o negativo. Imparerai a trasformare pa
 
 ## Dataset e notebook
 
-[Scarica lo starter sentiment](notebooks/progetto-sentiment.ipynb). Contiene 24 frasi italiane scritte per AI Lab, bilanciate fra le due classi. **Sono troppo poche per una valutazione attendibile**: servono per avviare il codice. Aggiungi almeno 60 frasi indipendenti autorizzate, descrivi i criteri di etichettatura e non raccogliere dati personali. Le frasi originali del progetto sono distribuite con Apache-2.0.
+[Scarica lo starter sentiment](notebooks/progetto-sentiment.ipynb). Contiene 24 frasi italiane scritte per il corso, bilanciate fra le due classi. **Sono troppo poche per una valutazione attendibile**: servono per avviare il codice. Aggiungi almeno 60 frasi indipendenti autorizzate, descrivi i criteri di etichettatura e non raccogliere dati personali. Le frasi originali del progetto sono distribuite con Apache-2.0.
 
 ## Addestramento
 

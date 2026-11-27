@@ -1,6 +1,6 @@
 # Il tuo progetto di intelligenza artificiale
 
-Scegli un problema abbastanza piccolo da arrivare a una dimostrazione nelle ore disponibili. I progetti seguenti sono **materiale originale AI Lab**, ispirato ai concetti del corso, non esercizi ufficiali Kaggle.
+Scegli un problema abbastanza piccolo da arrivare a una dimostrazione nelle ore disponibili. I progetti seguenti sono **materiale originale**, ispirato ai concetti del corso, non esercizi ufficiali Kaggle.
 
 | Progetto | Difficoltà | Ambiente | Dati |
 | --- | --- | --- | --- |

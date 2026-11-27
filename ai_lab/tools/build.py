@@ -217,7 +217,7 @@ if not Path('/kaggle/input').is_dir():
                          if (path / 'learntools/core').is_dir()
                          and (path / 'ai_lab/datasets.json').is_file()), None)
     if project_root is None:
-        raise FileNotFoundError('Extract the complete AI Lab student bundle and open this notebook inside it.')
+        raise FileNotFoundError('Extract the complete student bundle and open this notebook inside it.')
     sys.path.insert(0, str(project_root))
     runtime = project_root / 'ai_lab/runtime'
     runtime.mkdir(exist_ok=True)
@@ -272,12 +272,12 @@ def derived_pages(entries, output):
             label = ('Esercizio: ' if entry['kind'] == 'exercise' else '') + entry['title']
             extras += f'- [{label}]({entry["page"]})\n'
         extras += '\n'
-    extras += '## Attività originali AI Lab\n\n- [Notebook e laboratori aggiuntivi](laboratori.html).\n- [Progetti facoltativi](progetti.html).\n\nLe attività AI Lab sono materiale originale del progetto scolastico, distinto dalle lezioni Kaggle.\n'
+    extras += '## Competizioni introduttive\n\n- [Titanic: classificare la sopravvivenza](competizione-titanic.html).\n- [House Prices: prevedere i prezzi delle case](competizione-house-prices.html).\n\n## Attività originali\n\n- [Notebook e laboratori aggiuntivi](laboratori.html).\n- [Progetti facoltativi](progetti.html).\n\nLe attività sono materiale originale del progetto scolastico, distinto dalle lezioni Kaggle.\n'
     pages['aggiuntivi.html'] = ('Materiali aggiuntivi', render_markdown(extras), 'school')
     execution_path = LAB/'reports/execution.json'
     report = json.loads(execution_path.read_text()) if execution_path.exists() else {'results': []}
     states = {record['notebook']:record for record in report['results']}
-    lab_text = '# Notebook e laboratori\n\nI notebook seguenti sono attività originali AI Lab, aggiuntive rispetto ai corsi Kaggle. Contengono esempi completi e attività da svolgere modificando il codice.\n\nPer i notebook dei corsi Kaggle usa il menu delle lezioni; per l’installazione e i dati, la [guida all’esecuzione](esecuzione.html).\n\n'
+    lab_text = '# Notebook e laboratori\n\nI notebook seguenti sono attività originali, aggiuntive rispetto ai corsi Kaggle. Contengono esempi completi e attività da svolgere modificando il codice.\n\nPer i notebook dei corsi Kaggle usa il menu delle lezioni; per l’installazione e i dati, la [guida all’esecuzione](esecuzione.html).\n\n'
     lab_text += '| Notebook | Dipendenze per i calcoli | Verifica disponibile |\n| --- | --- | --- |\n'
     for path in sorted((LAB/'notebooks').glob('*.ipynb')):
         if path.name == '00-python-essenziale.ipynb':
@@ -378,7 +378,7 @@ def build(output, development=False):
                                       'execution_status': 'not_verified', 'license': 'Apache-2.0', 'language': 'it'}}
             intro = f"# {entry['title']}\n\n"
             if not is_core(entry):
-                intro += '> **Nota AI Lab — materiale aggiuntivo.** ' + status_text(entry) + '\n\n'
+                intro += '> **Nota didattica — materiale aggiuntivo.** ' + status_text(entry) + '\n\n'
             nb.cells.insert(0, nbformat.v4.new_markdown_cell(intro, id='ai-lab-context'))
             if not entry['historical'] and not entry['special']:
                 nb.cells.insert(1, nbformat.v4.new_markdown_cell('## Preparazione\n\nEsegui questa cella prima della lezione. Mantieni il notebook nella cartella del pacchetto studenti.', id='ai-lab-local-guide'))
@@ -446,7 +446,7 @@ def build(output, development=False):
                           '\nLicense: '+dataset.get('license', 'Not embedded in the downloaded archive; consult the original source.')+
                           '\n'+dataset.get('license_url', dataset['url'])+
                           '\nLicense review status: '+dataset.get('redistribution_status','not-verified')+
-                          '\nOriginal data; no modifications by AI Lab. Dataset terms are separate from the Apache-2.0 code license.\n')
+                          '\nOriginal data; no modifications in this project. Dataset terms are separate from the Apache-2.0 code license.\n')
                 (target/'ATTRIBUTION.txt').write_text(notice)
                 packaged_data.extend((path, f'ai_lab/input/{dataset["directory"]}/{path.relative_to(target)}')
                                      for path in target.rglob('*') if path.is_file())
@@ -494,7 +494,7 @@ def shell(page, title, body, section, entries, css_versions):
     body = re.sub(r'(<a\b[^>]*\bhref="https://colab\.research\.google\.com/[^"]*")',
                   r'\1 target="_blank" rel="noopener noreferrer"', body)
     nav = ''
-    for key,label in [('index.html','Introduzione'),('introduzione-ia.html','Alla scoperta dell’IA'),('microsoft-intro-ml.html','Microsoft · Introduzione al ML'),('microsoft-storia-ml.html','Microsoft · Storia del ML'),('python.html','Python per il corso')]:
+    for key,label in [('index.html','Introduzione'),('microsoft-intro-ml.html','Microsoft · Introduzione al ML'),('microsoft-storia-ml.html','Microsoft · Storia del ML'),('python.html','Python per il corso')]:
         nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
     for track, setting in TRACKS.items():
         group = [e for e in entries if e['track'] == track and is_core(e)]
@@ -505,8 +505,16 @@ def shell(page, title, body, section, entries, css_versions):
             name = ('↳ Esercizio' if entry['kind']=='exercise' else entry['title'])
             nav += f'<a {"aria-current=page" if page==entry["page"] else ""} href="{rel(entry["page"])}">{entry["index"]+1:02d} · {name}</a>'
         nav += '</details>'
+        if track == 'machine_learning':
+            nav += '<details ' + ('open' if page in {'competizione-titanic.html', 'competizione-house-prices.html'} else '') + '><summary>Competizioni aggiuntive</summary>'
+            for key, label in [('competizione-titanic.html', 'Titanic'), ('competizione-house-prices.html', 'House Prices')]:
+                nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
+            nav += '</details>'
     nav += f'<a {"aria-current=page" if page=="aggiuntivi.html" else ""} href="{rel("aggiuntivi.html")}">Materiali aggiuntivi</a>'
-    core_pages = ['introduzione-ia.html', 'microsoft-intro-ml.html', 'microsoft-storia-ml.html', 'python.html'] + [e['page'] for e in entries if is_core(e)]
+    core_pages = (['microsoft-intro-ml.html', 'microsoft-storia-ml.html', 'python.html']
+                  + [e['page'] for e in entries if is_core(e) and e['track'] == 'machine_learning']
+                  + ['competizione-titanic.html', 'competizione-house-prices.html']
+                  + [e['page'] for e in entries if is_core(e) and e['track'] != 'machine_learning'])
     ordered = core_pages if page in core_pages else [
         e['page'] for e in entries if e['track'] == section and not is_core(e)]
     pager = ''
@@ -534,7 +542,7 @@ def shell(page, title, body, section, entries, css_versions):
 <div class="header-actions"><button id="menu" aria-expanded="false" aria-controls="sidebar">Indice</button><button id="theme" aria-label="Cambia tema" aria-pressed="false">Tema scuro</button></div></header>
 <aside id="sidebar"><label for="search">Cerca nel corso</label><input id="search" type="search" placeholder="Cerca…" autocomplete="off"><div id="search-status" role="status"></div><div id="results"></div><nav aria-label="Navigazione del corso">{nav}</nav><p class="teacher">{html.escape(CONFIG['teacher'])}</p></aside>
 <main id="contenuto">{'<div class="breadcrumb">'+crumb+'</div>' if crumb else ''}<article>{body}</article><nav class="pager" aria-label="Lezione precedente e successiva">{pager}</nav>
-<footer><p>Traduzione italiana e riorganizzazione dei corsi originali Kaggle Learn · Progetto indipendente AI Lab.</p><a href="{rel('attribuzioni.html')}">Autori, fonti e licenze</a> · <a href="{rel('verifiche.html')}">Verifiche tecniche</a></footer></main></body></html>'''
+<footer><p>Traduzione italiana e riorganizzazione dei corsi originali Kaggle Learn · Progetto didattico indipendente.</p><a href="{rel('attribuzioni.html')}">Autori, fonti e licenze</a> · <a href="{rel('verifiche.html')}">Verifiche tecniche</a></footer></main></body></html>'''
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@
 
 ## Descrizione e obiettivi
 
-Riutilizza il dataset **Home Data for ML Course** e le sette feature degli esercizi del corso per prevedere `SalePrice`. Il progetto AI Lab aggiunge uno split training/validazione/test, una pipeline di preprocessing e il salvataggio del modello. Le aggiunte non sono attribuite a Kaggle.
+Riutilizza il dataset **Home Data for ML Course** e le sette feature degli esercizi del corso per prevedere `SalePrice`. Il progetto aggiunge uno split training/validazione/test, una pipeline di preprocessing e il salvataggio del modello. Le aggiunte non sono attribuite a Kaggle.
 
 ## Dati e notebook
 

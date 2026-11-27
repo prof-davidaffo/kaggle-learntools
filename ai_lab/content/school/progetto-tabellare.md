@@ -1,6 +1,6 @@
 # Progetto: classificare fiori simulati
 
-**Livello essenziale · CPU · Python standard · materiale originale AI Lab.** È il progetto completo di riferimento, dimensionato per le ore in presenza.
+**Livello essenziale · CPU · Python standard · materiale originale.** È il progetto completo di riferimento, dimensionato per le ore in presenza.
 
 ## Problema e obiettivi
 

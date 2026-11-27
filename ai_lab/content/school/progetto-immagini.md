@@ -1,6 +1,6 @@
 # Progetto: classificare immagini
 
-**Livello avanzato · TensorFlow/Keras · CPU per lo starter · materiale originale AI Lab.**
+**Livello avanzato · TensorFlow/Keras · CPU per lo starter · materiale originale.**
 
 ## Descrizione e obiettivi
 
@@ -8,7 +8,7 @@ Distinguere barre orizzontali e verticali in immagini sintetiche 16×16. Il prob
 
 ## Dataset e notebook
 
-[Scarica lo starter immagini](notebooks/progetto-immagini.ipynb). Genera 300 immagini originali AI Lab, con rumore e posizioni diverse. Non richiede download, pesi preaddestrati o GPU. I dati sono sintetici e non documentano prestazioni su immagini reali. TensorFlow non è disponibile nell’ambiente locale di sviluppo: lo starter è predisposto, **non certificato da un’esecuzione locale**.
+[Scarica lo starter immagini](notebooks/progetto-immagini.ipynb). Genera 300 immagini originali, con rumore e posizioni diverse. Non richiede download, pesi preaddestrati o GPU. I dati sono sintetici e non documentano prestazioni su immagini reali. TensorFlow non è disponibile nell’ambiente locale di sviluppo: lo starter è predisposto, **non certificato da un’esecuzione locale**.
 
 ## Addestramento
 
