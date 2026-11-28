@@ -1,11 +1,11 @@
 {
-  "pages": 64,
+  "pages": 75,
   "course_pages": 47,
   "notebooks": 60,
   "colab_notebooks": 26,
-  "local_links_checked": 3554,
-  "search_entries": 64,
-  "original_csv_files_checked": 9,
+  "local_links_checked": 4394,
+  "search_entries": 75,
+  "original_csv_files_checked": 10,
   "local_course_images_checked": 51,
   "student_bundle": "passed",
   "errors": []

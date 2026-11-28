@@ -54,4 +54,4 @@ Dopo il corso di machine learning puoi approfondire con [Titanic](competizione-t
 
 ## Come lavorare
 
-Le lezioni pratiche e gli esercizi permettono di aprire il notebook in Colab o scaricarlo. Per Colab i dataset vengono preparati nella prima cella; nel pacchetto per l’uso locale sono già inclusi. Consulta le [istruzioni per l’esecuzione](esecuzione.html) quando ti servono.
+Le lezioni pratiche e gli esercizi permettono di aprire il notebook in Colab o scaricarlo. Puoi anche consultare e scaricare i dati nella pagina [Dataset del corso](dataset.html). Per Colab i dataset vengono preparati nella prima cella; nel pacchetto per l’uso locale sono già inclusi. Consulta le [istruzioni per l’esecuzione](esecuzione.html) quando ti servono.

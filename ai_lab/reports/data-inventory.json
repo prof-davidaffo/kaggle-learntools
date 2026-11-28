@@ -55,7 +55,6 @@
       "omitted_archive_members": [
         "abalone.csv",
         "candy.csv",
-        "cereal.csv",
         "diamonds.csv",
         "forestfires.csv",
         "housing.csv",
@@ -109,6 +108,14 @@
           "columns": 36,
           "bytes": 80563,
           "sha256": "b4d79463764f2eea7b77228100a5b687577717fc35aacf2e72575bcfd4cddec7"
+        },
+        {
+          "name": "cereal.csv",
+          "path": "ai_lab/input/dl-course-data/cereal.csv",
+          "rows": 77,
+          "columns": 16,
+          "bytes": 5063,
+          "sha256": "d01ef75feff5ac2d6534500809f5fd569c09123f2d8d93df8018e8472c505884"
         }
       ]
     }

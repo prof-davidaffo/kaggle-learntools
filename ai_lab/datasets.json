@@ -61,7 +61,8 @@
       "fuel.csv",
       "spotify.csv",
       "hotel.csv",
-      "ion.csv"
+      "ion.csv",
+      "cereal.csv"
     ],
     "url": "https://www.kaggle.com/datasets/ryanholbrook/dl-course-data",
     "use": "Tutti i sei moduli Intro to Deep Learning",
@@ -85,6 +86,11 @@
       ],
       "ion.csv": [
         "Class"
+      ],
+      "cereal.csv": [
+        "name",
+        "sugars",
+        "calories"
       ]
     },
     "attribution": "DL Course Data prepared by Ryan Holbrook for Kaggle Learn; underlying datasets retain their own terms."

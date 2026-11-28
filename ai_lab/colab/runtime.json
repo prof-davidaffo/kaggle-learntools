@@ -18,13 +18,18 @@
     },
     {
       "path": "ai_lab/datasets.json",
-      "bytes": 3535,
-      "sha256": "1be265c3509c1cafd34e748e4715a0acf7fddb9bfbaa27e5d431fcb93b7e3896"
+      "bytes": 3639,
+      "sha256": "bdcc4fe0aed8dc5646eb4c915fb6cb9d26895ab05e700dbc80e791b844d81383"
     },
     {
       "path": "ai_lab/input/dl-course-data/ATTRIBUTION.txt",
       "bytes": 357,
       "sha256": "b092a0f1b248b6ca1249eee90154d70d58df22fb0cb5d715b9c6b82cbea366d4"
+    },
+    {
+      "path": "ai_lab/input/dl-course-data/cereal.csv",
+      "bytes": 5063,
+      "sha256": "d01ef75feff5ac2d6534500809f5fd569c09123f2d8d93df8018e8472c505884"
     },
     {
       "path": "ai_lab/input/dl-course-data/concrete.csv",

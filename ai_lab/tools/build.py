@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import copy
+import csv
 import hashlib
 import html
 import json
@@ -52,6 +53,13 @@ def read_translations(track):
     return result
 
 
+def apply_adaptation(cell, changes, language, key):
+    for change in changes[language]:
+        if cell.source.count(change['find']) != 1:
+            raise ValueError(f'Adaptation target changed: {key}/{language}')
+        cell.source = cell.source.replace(change['find'], change['replace'], 1)
+
+
 class ItalianPreprocessor(LearnLessonPreprocessor):
     """Reuse Kaggle macro processing with local navigation and Italian boilerplate."""
 
@@ -81,6 +89,21 @@ class ItalianPreprocessor(LearnLessonPreprocessor):
                 '4. Apri la scheda **Data** vicino alla parte superiore dello schermo. Seleziona il file da inviare e premi **Submit** per inviare i risultati alla classifica.\n\n'
                 'Hai inviato correttamente la tua soluzione alla competizione!\n\n'
                 'Se vuoi continuare a migliorare le prestazioni, seleziona **Edit** in alto a destra. Puoi quindi modificare il codice e ripetere il procedimento. C’è molto margine di miglioramento e salirai in classifica man mano che lavori.\n')
+
+
+class OriginalPreprocessor(LearnLessonPreprocessor):
+    """Render original Kaggle text with local navigation and no Kaggle header."""
+
+    def add_header_and_footer(self, cells):
+        return None
+
+    def NEXT_NOTEBOOK_URL(self, **kwargs):
+        return ItalianPreprocessor.NEXT_NOTEBOOK_URL(self, **kwargs)
+
+    def KEEP_GOING(self, **kwargs):
+        if not hasattr(self.lesson, 'next'):
+            return '## Course completed\n\n[Return to the beginning](../../index.html).'
+        return super().KEEP_GOING(**kwargs)
 
 
 def get_entries():
@@ -168,7 +191,7 @@ def normalize_notebook_links(nb, entry, entries):
                                      else '](' + CONFIG['site_url'] + 'index.html)'), cell.source)
 
 
-def notebook_content(nb, entry, outdir, images=None):
+def notebook_content(nb, entry, outdir, images=None, suffix=''):
     parts = []
     notes = dict(re.findall(r'^\[\^([^\]]+)\]: (.*)$', '\n'.join(cell.source for cell in nb.cells if cell.cell_type == 'markdown'), re.M))
     used_notes = set()
@@ -183,14 +206,22 @@ def notebook_content(nb, entry, outdir, images=None):
                 if f'[^{key}]' in source and key not in used_notes:
                     source += f'\n\n[^{key}]: {definition}\n'
                     used_notes.add(key)
-            parts.append(render_markdown(source))
+            rendered = render_markdown(source)
+            if entry['track'] in ('machine_learning', 'deep_learning_intro'):
+                for url, anchor in {
+                    'https://www.kaggle.com/crawford/80-cereals': 'dl-course-data-cereal',
+                    'https://www.kaggle.com/dansbecker/melbourne-housing-snapshot': 'melbourne-housing-snapshot-melb_data',
+                    'https://www.kaggle.com/c/home-data-for-ml-course/data': 'home-data-for-ml-course-train',
+                }.items():
+                    rendered = rendered.replace('href="' + url + '"', 'href="../../dataset-' + anchor + '.html"')
+            parts.append(rendered)
         elif cell.cell_type == 'code':
-            parts.append('<div class="code-cell">'+highlight(cell.source, PythonLexer(), HtmlFormatter())+'</div>')
+            parts.append('<div class="code-cell notranslate" translate="no">'+highlight(cell.source, PythonLexer(), HtmlFormatter())+'</div>')
             # Keep embedded source figures; never execute upstream code during the site build.
             for index, output in enumerate(cell.get('outputs', [])):
                 data = output.get('data', {})
                 if 'image/png' in data:
-                    name = f"{entry['track']}-{entry['stem']}-{number}-{index}.png"
+                    name = f"{entry['track']}-{entry['stem']}{suffix}-{number}-{index}.png"
                     (outdir/'assets'/name).write_bytes(base64.b64decode(data['image/png']))
                     parts.append(f'<figure><img loading="lazy" src="../../assets/{name}" alt="Grafico conservato dal notebook originale"></figure>')
                 elif 'text/plain' in data:
@@ -246,6 +277,7 @@ def local_notebook_button(filename):
 
 def derived_pages(entries, output):
     pages = {}
+    pages.update(dataset_catalog())
     intro = nbformat.read(LAB/'notebooks/00-python-essenziale.ipynb', as_version=4)
     translate_notebook(intro)
     intro_url = launch_url(CONFIG, '00-python-essenziale.ipynb')
@@ -311,6 +343,72 @@ def derived_pages(entries, output):
     return pages
 
 
+def dataset_catalog():
+    """Build a catalogue and an independently browsable page for each available CSV."""
+    manifest = json.loads((LAB/'datasets.json').read_text())
+    inventory = json.loads((LAB/'reports/data-inventory.json').read_text())
+    counts = {record['path']: record['rows'] for group in inventory['datasets'].values() for record in group['files']}
+    titles = {'melbourne': 'Melbourne · prezzi delle case', 'iowa': 'Iowa · prezzi delle case',
+              'deep-learning': 'Deep Learning · dati degli esempi e degli esercizi',
+              'phones': 'Prezzi degli smartphone', 'titanic': 'Titanic'}
+    descriptions = {
+        'cereal.csv': ('80 Cereals · cereali per la colazione', 'Dati nutrizionali per porzione di cereali. Nella prima lezione di deep learning il dataset introduce un modello che usa i grammi di zucchero per stimare le calorie. I pesi mostrati nella lezione sono ipotetici.', [('name', 'Nome del cereale'), ('sugars', 'Grammi di zucchero per porzione'), ('calories', 'Calorie per porzione'), ('fiber', 'Grammi di fibre per porzione'), ('protein', 'Grammi di proteine per porzione')]),
+        'melb_data.csv': ('Melbourne · prezzi delle case', 'Dati su immobili di Melbourne usati negli esempi del corso di machine learning.', []),
+        'red-wine.csv': ('Qualità del vino rosso', 'Misure chimiche e valutazioni di qualità usate negli esempi di deep learning.', []),
+        'concrete.csv': ('Resistenza del calcestruzzo', 'Caratteristiche delle miscele e resistenza del calcestruzzo, usate negli esercizi di deep learning.', []),
+        'fuel.csv': ('Consumo di carburante', 'Caratteristiche dei veicoli e consumo di carburante, usati negli esercizi di deep learning.', []),
+        'spotify.csv': ('Brani Spotify', 'Caratteristiche e popolarità dei brani usate negli esercizi di deep learning.', []),
+        'hotel.csv': ('Prenotazioni alberghiere', 'Dati sulle prenotazioni usati negli esercizi di classificazione.', []),
+        'ion.csv': ('Ionosfera', 'Dati radar usati negli esercizi di classificazione.', []),
+        'train.csv': ('Iowa · dati di addestramento', 'Caratteristiche e prezzi delle case usati per addestrare il modello.', []),
+        'test.csv': ('Iowa · dati di test', 'Caratteristiche delle case per cui produrre previsioni di prezzo.', []),
+    }
+    parts = ['<h1>Dataset del corso</h1>',
+             '<p>Apri un dataset per esplorare i dati, leggere la descrizione e scaricare il CSV.</p>']
+    pages = {}
+    for key, item in manifest.items():
+        parts.append('<h2>' + html.escape(titles.get(key, key)) + '</h2>')
+        parts.append('<p>' + html.escape(item['use']) + '</p><ul>')
+        for filename in item['files']:
+            path = LAB/'input'/item['directory']/filename
+            anchor = item['directory'] + '-' + Path(filename).stem
+            if not path.is_file():
+                parts.append('<li>' + html.escape(filename) + ' · non disponibile nel progetto</li>')
+                continue
+            title, description, explained_columns = descriptions.get(filename, (filename, item['use'], []))
+            page = 'dataset-' + anchor + '.html'
+            parts.append(f'<li><a href="{html.escape(page, quote=True)}">{html.escape(title)}</a> · {html.escape(filename)}</li>')
+            with path.open(encoding='utf-8-sig', newline='') as stream:
+                reader = csv.reader(stream)
+                columns = next(reader, [])
+                rows = [row for _, row in zip(range(10), reader)]
+            url = 'datasets/' + quote(item['directory']) + '/' + quote(filename)
+            total = counts.get(path.relative_to(ROOT).as_posix())
+            row_count = str(total) if total is not None else '—'
+            body = ['<p><a href="dataset.html">← Tutti i dataset</a></p>',
+                    '<h1>' + html.escape(title) + '</h1>', '<p class="lead">' + html.escape(description) + '</p>',
+                    '<div class="stats"><div><strong>' + row_count + '</strong><span>righe</span></div><div><strong>' + str(len(columns)) + '</strong><span>colonne</span></div><div><strong>' + html.escape(filename) + '</strong><span>file CSV</span></div></div>',
+                    f'<p><a class="button" href="{url}" download>Scarica il CSV</a></p>',
+                    '<h2>Dati</h2><p>Cerca tra le righe, ordina le colonne ed esamina i valori. I dati sono quelli del file originale.</p><div class="dataset-preview"><p>Anteprima: prime 10 righe.</p>',
+                    '<table><thead><tr>' + ''.join('<th scope="col">' + html.escape(c) + '</th>' for c in columns) + '</tr></thead><tbody>']
+            for row in rows:
+                body.append('<tr>' + ''.join('<td>' + html.escape(c) + '</td>' for c in row) + '</tr>')
+            body.append('</tbody></table></div><div class="dataset-browser" data-csv="' + url
+                        + '"><button type="button" class="dataset-open">Carica tutti i dati</button>'
+                        + '<div class="dataset-view" aria-live="polite"></div></div>')
+            if explained_columns:
+                body.append('<h2>Colonne principali</h2><dl>' + ''.join('<dt><code>' + html.escape(name) + '</code></dt><dd>' + html.escape(explanation) + '</dd>' for name, explanation in explained_columns) + '</dl>')
+            if filename == 'cereal.csv':
+                body.append('<p><a href="https://www.kaggle.com/datasets/crawford/80-cereals">Scheda originale 80 Cereals</a>.</p>')
+            body.append('<h2>Fonte e condizioni</h2><p>' + html.escape(item.get('attribution', item['slug'])) + ' '
+                        + '<a href="' + html.escape(item['url'], quote=True) + '">Fonte della raccolta</a>. '
+                        + ('Licenza: ' + html.escape(item['license']) + '.' if item.get('license') else 'Condizioni di ridistribuzione non ancora verificate.') + '</p>')
+            pages[page] = (title, '\n'.join(body), 'school')
+        parts.append('</ul>')
+    pages['dataset.html'] = ('Dataset del corso', '\n'.join(parts), 'school')
+    return pages
+
+
 def build(output, development=False):
     global CONFIG
     CONFIG = json.loads((LAB/'config.json').read_text())
@@ -334,7 +432,7 @@ def build(output, development=False):
         ['html[data-theme="dark"] .highlight', 'html[data-theme="dark"] .codehilite'])
     (output/'assets/syntax.css').write_text(light_syntax + '\n' + dark_syntax + '\n')
     css_versions = {name: hashlib.sha256((output/'assets'/name).read_bytes()).hexdigest()[:12]
-                    for name in ('style.css', 'syntax.css')}
+                    for name in ('style.css', 'syntax.css', 'app.js')}
     (output/'notebooks').mkdir(exist_ok=True)
     for path in (LAB/'notebooks').glob('*.ipynb'):
         notebook = nbformat.read(path, as_version=4)
@@ -351,12 +449,19 @@ def build(output, development=False):
     referenced_images = set()
     for track in TRACKS:
         translations = read_translations(track)
+        adaptation_path = LAB/'content/adaptations'/f'{track}.json'
+        adaptations = json.loads(adaptation_path.read_text()) if adaptation_path.exists() else {}
+        if any(set(change) != {'it', 'en'} for change in adaptations.values()):
+            raise ValueError(f'Both languages required for adaptations in {track}')
         expected = {f"{e['stem']}:{i}" for e in entries if e['track']==track
                     for i,c in enumerate(nbformat.read(e['source'], as_version=4).cells) if c.cell_type=='markdown'}
         if expected != set(translations):
             raise ValueError(f'Translation coverage mismatch in {track}: {expected ^ set(translations)}')
         for entry in [e for e in entries if e['track']==track]:
             nb = nbformat.read(entry['source'], as_version=4)
+            original = copy.deepcopy(nb)
+            for i, cell in enumerate(original.cells):
+                cell.id = f'cell-{i}'
             # Assign stable IDs to older notebooks without touching source files.
             for i, cell in enumerate(nb.cells):
                 cell.id = f"cell-{i}"
@@ -369,6 +474,14 @@ def build(output, development=False):
                     if audit['errors']:
                         raise ValueError(f"Translation integrity {track}/{key}: {audit['errors']}")
                     cell.source = translated
+                    if key in adaptations:
+                        apply_adaptation(cell, adaptations[key], 'it', key)
+                        apply_adaptation(original.cells[i], adaptations[key], 'en', key)
+            original, _ = OriginalPreprocessor().preprocess(original, make_resources(entry, entries))
+            if any(key.startswith(entry['stem'] + ':') for key in adaptations):
+                original.cells.insert(0, nbformat.v4.new_markdown_cell(
+                    '> **AI Lab:** this notebook contains adapted explanations. The course page links to the unmodified Kaggle original.',
+                    id='ai-lab-adaptation-notice'))
             nb, _ = ItalianPreprocessor().preprocess(nb, make_resources(entry, entries))
             nb.nbformat_minor = 5
             nb.metadata = {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
@@ -379,6 +492,8 @@ def build(output, development=False):
             intro = f"# {entry['title']}\n\n"
             if not is_core(entry):
                 intro += '> **Nota didattica — materiale aggiuntivo.** ' + status_text(entry) + '\n\n'
+            if any(key.startswith(entry['stem'] + ':') for key in adaptations):
+                intro += '> **AI Lab:** questo notebook contiene spiegazioni adattate. Il collegamento alla fonte permette di consultare l’originale Kaggle.\n\n'
             nb.cells.insert(0, nbformat.v4.new_markdown_cell(intro, id='ai-lab-context'))
             if not entry['historical'] and not entry['special']:
                 nb.cells.insert(1, nbformat.v4.new_markdown_cell('## Preparazione\n\nEsegui questa cella prima della lezione. Mantieni il notebook nella cartella del pacchetto studenti.', id='ai-lab-local-guide'))
@@ -389,14 +504,28 @@ def build(output, development=False):
             translate_notebook(nb)
             label = ('Esercizio: ' if entry['kind']=='exercise' else '')+entry['title']
             name = entry['track']+'-'+entry['stem']+'.ipynb'
+            english_dir = output/'notebooks-en'
+            english_dir.mkdir(exist_ok=True)
+            english_notebook = copy.deepcopy(original)
+            normalize_notebook_links(english_notebook, entry, entries)
+            for cell in english_notebook.cells:
+                if cell.cell_type == 'markdown':
+                    attach_images(cell, course_images)
+            english_notebook.nbformat_minor = 5
+            english_notebook.metadata['ai_lab'] = {'source': str(entry['source'].relative_to(ROOT)),
+                                           'language': 'en', 'adapted': True,
+                                           'execution_status': 'not_verified'}
+            nbformat.validate(english_notebook)
+            nbformat.write(english_notebook, english_dir/name)
             colab_button = f'<a class="button" href="{launch_url(CONFIG, name)}">Apri in Colab</a>' if is_core(entry) else ''
             content = f'<div class="actions">{colab_button}{local_notebook_button(name)}<a class="button secondary" download href="../../notebooks/{name}">Scarica notebook</a><a class="button secondary" href="../../esecuzione.html">Come eseguirlo</a></div>'
             content += '<p>Per aprire il notebook locale occorre avviare Jupyter sul proprio computer: <a href="../../esecuzione.html">istruzioni per Jupyter</a>.</p>'
-            content += notebook_content(nb, entry, output, course_images)
+            content += '<div data-course-language="it" lang="it">' + notebook_content(nb, entry, output, course_images) + '</div>'
+            content += '<div data-course-language="en" class="notranslate" translate="no" lang="en" hidden><p><a href="../../notebooks-en/' + name + '" download>Download the adapted English notebook</a></p>' + notebook_content(original, entry, output, course_images, '-original') + '</div>'
             # Source links within the translated lesson remain in their original positions.
             source_relative = str(entry['source'].relative_to(ROOT))
             commit = json.loads((LAB/'reports/inventory.json').read_text())['upstream_commit']
-            content += f'<p><small>Fonte: <a href="{CONFIG["repository"]}/blob/{commit}/{source_relative}">notebook originale Kaggle</a> · <a href="../../attribuzioni.html">Autori e licenze</a></small></p>'
+            content += f'<p><small>Fonte: <a href="{CONFIG["repository"]}/blob/{commit}/{source_relative}">notebook originale Kaggle senza modifiche / unmodified original Kaggle notebook</a> · <a href="../../attribuzioni.html">Autori e licenze</a></small></p>'
             normalize_notebook_links(nb, entry, entries)
             for cell in nb.cells:
                 if cell.cell_type == 'code':
@@ -493,24 +622,31 @@ def shell(page, title, body, section, entries, css_versions):
     rel = lambda target: relative_link(page, target)
     body = re.sub(r'(<a\b[^>]*\bhref="https://colab\.research\.google\.com/[^"]*")',
                   r'\1 target="_blank" rel="noopener noreferrer"', body)
-    nav = ''
-    for key,label in [('index.html','Introduzione'),('microsoft-intro-ml.html','Microsoft · Introduzione al ML'),('microsoft-storia-ml.html','Microsoft · Storia del ML'),('python.html','Python per il corso')]:
+    nav = '<details open><summary>Introduzione</summary>'
+    for key,label in [('index.html','Panoramica'),('microsoft-intro-ml.html','Microsoft · Introduzione al ML'),('microsoft-storia-ml.html','Microsoft · Storia del ML'),('python.html','Python per il corso')]:
         nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
+    nav += '</details>'
     for track, setting in TRACKS.items():
         group = [e for e in entries if e['track'] == track and is_core(e)]
         if not group:
             continue
-        nav += f'<details {"open" if section==track else ""}><summary>{setting["short"]}</summary>'
+        competition_page = page in {'competizione-titanic.html', 'competizione-house-prices.html'}
+        nav += f'<details {"open" if section==track or (track == "machine_learning" and competition_page) else ""}><summary>{setting["short"]}</summary>'
         for entry in group:
             name = ('↳ Esercizio' if entry['kind']=='exercise' else entry['title'])
             nav += f'<a {"aria-current=page" if page==entry["page"] else ""} href="{rel(entry["page"])}">{entry["index"]+1:02d} · {name}</a>'
-        nav += '</details>'
         if track == 'machine_learning':
-            nav += '<details ' + ('open' if page in {'competizione-titanic.html', 'competizione-house-prices.html'} else '') + '><summary>Competizioni aggiuntive</summary>'
+            nav += '<details ' + ('open' if competition_page else '') + '><summary>Competizioni aggiuntive</summary>'
             for key, label in [('competizione-titanic.html', 'Titanic'), ('competizione-house-prices.html', 'House Prices')]:
-                nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
+                nav += f'<a {"aria-current=page" if page==key else ""} href="{rel(key)}">{label}</a>'
             nav += '</details>'
-    nav += f'<a {"aria-current=page" if page=="aggiuntivi.html" else ""} href="{rel("aggiuntivi.html")}">Materiali aggiuntivi</a>'
+        nav += '</details>'
+    extras = [('aggiuntivi.html', 'Tutti i materiali'), ('dataset.html', 'Dataset')]
+    extra_pages = {key for key, _ in extras} | {e['page'] for e in entries if not is_core(e)}
+    nav += '<details ' + ('open' if page in extra_pages or page.startswith('dataset-') else '') + '><summary>Materiali aggiuntivi</summary>'
+    for key, label in extras:
+        nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
+    nav += '</details>'
     core_pages = (['microsoft-intro-ml.html', 'microsoft-storia-ml.html', 'python.html']
                   + [e['page'] for e in entries if is_core(e) and e['track'] == 'machine_learning']
                   + ['competizione-titanic.html', 'competizione-house-prices.html']
@@ -536,10 +672,11 @@ def shell(page, title, body, section, entries, css_versions):
 <link rel="stylesheet" href="{rel('assets/vendor/katex/katex.min.css')}">
 <script defer src="{rel('assets/vendor/katex/katex.min.js')}"></script>
 <script defer src="{rel('assets/vendor/katex/auto-render.min.js')}"></script>
-<script defer src="{rel('assets/app.js')}"></script></head>
+<script defer src="{rel('assets/app.js')}?v={css_versions['app.js']}"></script></head>
 <body data-root="{rel('index.html').removesuffix('index.html') or './'}"><a class="skip" href="#contenuto">Vai al contenuto</a>
 <header><a class="brand" href="{rel('index.html')}"><span>{html.escape(CONFIG['title'])}</span></a>
-<div class="header-actions"><button id="menu" aria-expanded="false" aria-controls="sidebar">Indice</button><button id="theme" aria-label="Cambia tema" aria-pressed="false">Tema scuro</button></div></header>
+<div class="header-actions"><label class="language-picker notranslate" translate="no" for="course-language"><span class="language-label">Lingua / Language</span><select id="course-language" aria-label="Lingua / Language"><option value="it">Italiano</option><option value="en">English</option></select></label><button id="menu" aria-expanded="false" aria-controls="sidebar">Indice</button><button id="theme" aria-label="Cambia tema" aria-pressed="false">Tema scuro</button></div></header>
+<div id="google-translate" hidden></div><div id="translation-status" class="notice" role="status" hidden></div>
 <aside id="sidebar"><label for="search">Cerca nel corso</label><input id="search" type="search" placeholder="Cerca…" autocomplete="off"><div id="search-status" role="status"></div><div id="results"></div><nav aria-label="Navigazione del corso">{nav}</nav><p class="teacher">{html.escape(CONFIG['teacher'])}</p></aside>
 <main id="contenuto">{'<div class="breadcrumb">'+crumb+'</div>' if crumb else ''}<article>{body}</article><nav class="pager" aria-label="Lezione precedente e successiva">{pager}</nav>
 <footer><p>Traduzione italiana e riorganizzazione dei corsi originali Kaggle Learn · Progetto didattico indipendente.</p><a href="{rel('attribuzioni.html')}">Autori, fonti e licenze</a> · <a href="{rel('verifiche.html')}">Verifiche tecniche</a></footer></main></body></html>'''

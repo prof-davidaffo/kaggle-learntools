@@ -2,7 +2,7 @@
 
 In **Colab** non devi scaricare né caricare CSV: la cella iniziale dei notebook li prepara automaticamente. Le istruzioni di importazione qui sotto servono per il lavoro locale e la manutenzione.
 
-**I nove CSV originali del percorso principale sono già inclusi nel pacchetto studenti.** Sono stati importati dagli archivi Kaggle forniti dal docente, senza modificare i dati.
+**I nove CSV originali del percorso principale e il file dei cereali sono già inclusi nel pacchetto studenti.** Sono stati importati dagli archivi Kaggle forniti dal docente, senza modificare i dati.
 
 ## Il pacchetto per gli studenti
 
@@ -23,8 +23,9 @@ Puoi anche lavorare direttamente nella fork clonata. In quel caso i notebook tra
 | [spotify.csv](datasets/dl-course-data/spotify.csv) | 32.833 | 23 |
 | [hotel.csv](datasets/dl-course-data/hotel.csv) | 119.390 | 32 |
 | [ion.csv](datasets/dl-course-data/ion.csv) | 351 | 36 |
+| [cereal.csv](datasets/dl-course-data/cereal.csv) | 77 | 16 |
 
-I dati restano quelli originali. La raccolta DL includeva altri CSV non utilizzati: non sono stati duplicati nella piattaforma. Il file `songs.csv`, da oltre 500 MB, non serve a queste lezioni. [Inventario e hash dei file](data-inventory.json).
+I dati restano quelli originali. La raccolta DL includeva altri CSV non utilizzati: non sono stati duplicati nella piattaforma. Il file `songs.csv`, da oltre 500 MB, non serve a queste lezioni. L'esempio dei cereali usa valori ipotetici per il modello, non un addestramento eseguito su questo file. [Inventario e hash dei file](data-inventory.json).
 
 ## Dati del percorso principale
 

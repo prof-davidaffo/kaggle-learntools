@@ -11,3 +11,7 @@ header{gap:20px}
   .header-actions{margin-left:auto}
   aside{top:124px}
 }
+
+.language-picker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;white-space:nowrap}.language-picker select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px}.language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:720px){.language-picker select{font-size:12px;padding:7px 5px}}
+.dataset-controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.dataset-controls label{display:grid;gap:5px;font-size:13px;font-weight:650}.dataset-controls input,.dataset-controls select{min-width:220px;max-width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}.dataset-sort{border:0;border-radius:0;background:transparent;color:inherit;padding:0;text-align:left;font-weight:700;white-space:nowrap}.dataset-summary:empty{display:none}.dataset-summary{padding:12px 16px;background:var(--soft);border-radius:8px}
+.dataset-frequencies{list-style:none;margin:10px 0;padding:0;max-width:520px}.dataset-frequencies li{margin:8px 0;overflow-wrap:anywhere}.dataset-frequencies span:first-child{display:block;font-size:13px}.dataset-bar{display:block;min-width:3px;height:9px;background:var(--accent);border-radius:5px}

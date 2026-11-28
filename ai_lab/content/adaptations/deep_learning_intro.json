@@ -1,0 +1,40 @@
+{
+  "tut1:1": {
+    "it": [
+      {
+        "find": "Anche se i singoli neuroni operano normalmente come parte di una rete più grande, spesso è utile iniziare con un modello a un solo neurone come riferimento, o *baseline*. I modelli a un neurone sono modelli *lineari*.",
+        "replace": "Finora abbiamo visto la formula di un singolo neurone lineare, $y = w x + b$. Ora useremo proprio questa formula come **modello**, cioè come regola per produrre una previsione a partire da un dato in ingresso. In questo esempio il modello contiene un solo neurone: prima di passare a reti con più neuroni, possiamo così seguire ogni calcolo."
+      },
+      {
+        "find": "Pensiamo a come potrebbe funzionare su un dataset come [80 Cereals](https://www.kaggle.com/crawford/80-cereals). Addestrando un modello con `'sugars'`, i grammi di zucchero per porzione, come ingresso e `'calories'`, le calorie per porzione, come uscita, potremmo trovare un bias `b=90` e un peso `w=2.5`. Potremmo stimare il contenuto calorico di un cereale con 5 grammi di zucchero per porzione in questo modo:",
+        "replace": "Supponiamo di voler stimare le calorie per porzione di un cereale conoscendo soltanto i grammi di zucchero. Nel dataset [80 Cereals](https://www.kaggle.com/crawford/80-cereals), ogni riga descrive un cereale e contiene, tra le altre informazioni, `'sugars'` (grammi di zucchero per porzione) e `'calories'` (calorie per porzione). Usiamo quindi `'sugars'` come ingresso `x` e `'calories'` come valore da prevedere `y`.\n\nPer costruire il modello, partiamo dalla formula $y = w x + b$ e lo **addestriamo** sulle righe del dataset: confrontiamo le calorie previste con quelle note e modifichiamo il peso `w` e il bias `b` per ridurre l'errore. Vedremo più avanti come avvengono questi aggiornamenti.\n\nPer seguire i calcoli, immaginiamo che dopo l'addestramento si ottengano `w=2.5` e `b=90`: sono valori di esempio, non un risultato che abbiamo appena calcolato sul dataset. Il modello diventa quindi `calories = 2.5 * sugars + 90`. Per un cereale con 5 grammi di zucchero per porzione sostituiamo `sugars` con `5`:"
+      },
+      {
+        "find": "Il dataset *80 Cereals* contiene molte altre feature oltre a `'sugars'`. E se volessimo estendere il modello per includere, per esempio, il contenuto di fibre o proteine? È abbastanza semplice: aggiungiamo altre connessioni in ingresso al neurone, una per ogni feature aggiuntiva. Per trovare l’uscita, moltiplichiamo ciascun ingresso per il peso della sua connessione e sommiamo tutti i contributi.",
+        "replace": "Finora la previsione dipendeva da un solo ingresso, lo zucchero, anche se le calorie dipendono da più componenti del cereale. Il dataset *80 Cereals* contiene altre caratteristiche, o *feature*, come fibre e proteine. Possiamo estendere lo stesso modello dando al neurone un ingresso e un peso distinti per ciascuna feature. Il neurone moltiplica ogni valore per il proprio peso, somma i contributi e aggiunge il bias. I nuovi pesi, come quello dello zucchero, verranno determinati durante l'addestramento."
+      },
+      {
+        "find": "Verificando con la formula, otteniamo $calories = 2.5 \\times 5 + 90 = 102.5$, proprio come previsto.",
+        "replace": "Applicando la formula otteniamo $calories = 2.5 \\times 5 + 90 = 102.5$. Questa è la stima del modello per una porzione con 5 grammi di zucchero; non sappiamo ancora quanto sia vicina alle calorie reali. Per scoprirlo dovremmo confrontarla con il valore effettivo del cereale."
+      }
+    ],
+    "en": [
+      {
+        "find": "Though individual neurons will usually only function as part of a larger network, it's often useful to start with a single neuron model as a baseline. Single neuron models are *linear* models.",
+        "replace": "So far we have seen the formula for a single linear neuron, $y = w x + b$. Now we will use that formula as a **model**: a rule that produces a prediction from an input. This example uses just one neuron, so we can follow each calculation before moving on to networks with more neurons."
+      },
+      {
+        "find": "Let's think about how this might work on a dataset like [80 Cereals](https://www.kaggle.com/crawford/80-cereals). Training a model with `'sugars'` (grams of sugars per serving) as input and `'calories'` (calories per serving) as output, we might find the bias is `b=90` and the weight is `w=2.5`. We could estimate the calorie content of a cereal with 5 grams of sugar per serving like this:",
+        "replace": "Suppose we want to estimate the calories per serving of a cereal using only its grams of sugar. In the [80 Cereals](https://www.kaggle.com/crawford/80-cereals) dataset, each row describes a cereal and includes, among other information, `'sugars'` (grams of sugar per serving) and `'calories'` (calories per serving). We use `'sugars'` as the input `x` and `'calories'` as the value `y` to predict.\n\nTo build the model, we start with $y = w x + b$ and **train** it on the rows in the dataset: we compare predicted calories with the known values and adjust the weight `w` and bias `b` to reduce error. We will see how those updates work later in the course.\n\nTo follow the calculation, imagine training gives us `w=2.5` and `b=90`. These are example values, not results we have just calculated from the dataset. The model is then `calories = 2.5 * sugars + 90`. For a cereal with 5 grams of sugar per serving, we substitute `5` for `sugars`:"
+      },
+      {
+        "find": "The *80 Cereals* dataset has many more features than just `'sugars'`. What if we wanted to expand our model to include things like fiber or protein content? That's easy enough. We can just add more input connections to the neuron, one for each additional feature. To find the output, we would multiply each input to its connection weight and then add them all together.",
+        "replace": "So far the prediction depended on one input, sugar, even though calories depend on more components of the cereal. The *80 Cereals* dataset contains other characteristics, or *features*, such as fiber and protein. We can extend the same model by giving the neuron a separate input and weight for each feature. The neuron multiplies each input by its weight, adds the contributions, and adds the bias. The new weights, like the sugar weight, will be determined during training."
+      },
+      {
+        "find": "And, checking against our formula, we have $calories = 2.5 \\times 5 + 90 = 102.5$, just like we expect.",
+        "replace": "Applying the formula gives $calories = 2.5 \\times 5 + 90 = 102.5$. This is the model’s estimate for a serving with 5 grams of sugar; we do not yet know how close it is to the actual calories. To find out, we would compare it with the cereal’s measured value."
+      }
+    ]
+  }
+}
