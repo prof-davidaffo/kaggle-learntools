@@ -13,8 +13,8 @@
     },
     {
       "path": "ai_lab/NOTICE",
-      "bytes": 445,
-      "sha256": "b0e16218f31607af7c595705938ca64ef655dbb2edcd3b00f565c869ea0896f7"
+      "bytes": 434,
+      "sha256": "89296632959d9195db76ce47db28cbc6e8948145e938300ab97cea0830bddc80"
     },
     {
       "path": "ai_lab/datasets.json",

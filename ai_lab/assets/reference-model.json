@@ -1,6 +1,6 @@
 {
   "model_type": "logistic_regression",
-  "dataset": "AI Lab synthetic flowers, seed 27, 600 samples",
+  "dataset": "Synthetic flowers, seed 27, 600 samples",
   "features": [
     "length",
     "width"

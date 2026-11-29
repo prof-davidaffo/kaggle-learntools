@@ -20,6 +20,12 @@ Ma che cos’è il deep learning? Il **deep learning** è un approccio al machin
 
 Grazie alla loro potenza e scalabilità, le **reti neurali** sono diventate il modello caratteristico del deep learning. Sono composte da neuroni, ciascuno dei quali esegue soltanto un calcolo semplice. La potenza della rete deriva invece dalla complessità delle connessioni che questi neuroni possono formare.
 
+Immagina di avere una tabella di cereali: ogni riga è un prodotto, ogni colonna descrive una sua caratteristica. Conosciamo, per esempio, i grammi di zucchero e le calorie per porzione. Vogliamo costruire una **regola** che, ricevuta la quantità di zucchero di un cereale, produca una stima delle calorie.
+
+La quantità fornita al modello è un **ingresso** o *feature*; il valore che vogliamo prevedere è il **target**. La stima prodotta dal modello è la **previsione**. Nell’addestramento confrontiamo previsioni e target già noti e regoliamo i parametri della regola per ridurre gli errori. Una previsione resta una stima: lo zucchero da solo non determina tutte le calorie, perché intervengono anche altri ingredienti.
+
+Un neurone esegue un piccolo calcolo che può far parte di questa regola. Il suo nome è ispirato alla biologia; nel modello è un’unità matematica.
+
 # L’unità lineare
 
 Cominciamo quindi dal componente fondamentale di una rete neurale: il singolo neurone. Un **neurone**, o **unità**, con un solo ingresso si rappresenta così:
@@ -34,6 +40,13 @@ L’ingresso è `x`. La sua connessione con il neurone ha un **peso**, `w`. Ogni
 `b` è un tipo particolare di peso che chiamiamo **bias**. Al bias non è associato alcun dato in ingresso: nello schema mettiamo invece un `1`, così il valore che raggiunge il neurone è semplicemente `b`, dato che `1 * b = b`. Il bias consente al neurone di modificare l’uscita indipendentemente dagli ingressi.
 
 `y` è il valore prodotto infine dal neurone. Per ottenere l’uscita, il neurone somma tutti i valori ricevuti attraverso le connessioni. L’attivazione di questo neurone è `y = w * x + b`, oppure, in formula, $y = w x + b$.
+
+Nel modello delle calorie, supponiamo che $w=2{,}5$ e $b=90$. Se l’ingresso $x$ è 5 grammi di zucchero, la previsione è $2{,}5 \times 5 + 90 = 102{,}5$ calorie. Questi valori servono a illustrare il calcolo.
+
+- Il **peso** decide quanto cambia la previsione quando cambia l’ingresso: qui, un grammo di zucchero in più aumenta la stima di 2,5 calorie. Un peso negativo la farebbe diminuire; un peso zero renderebbe quell’ingresso ininfluente.
+- Il **bias** è il valore che il modello prevede quando l’ingresso vale zero: qui 90. Cambiarlo sposta tutte le previsioni della stessa quantità. È un parametro del modello e rappresenta una stima.
+
+I pesi e il bias sono parametri condivisi tra gli esempi, che vengono regolati durante l’addestramento. La lezione 3 spiegherà come.
 
 > **La formula $y = w x + b$ ti sembra familiare?**
 >
@@ -52,6 +65,10 @@ Pensiamo a come potrebbe funzionare su un dataset come [80 Cereals](https://www.
 
 Verificando con la formula, otteniamo $calories = 2.5 \times 5 + 90 = 102.5$, proprio come previsto.
 
+Se disegniamo un punto per ogni possibile previsione, mettendo i grammi di zucchero sull’asse orizzontale e le calorie previste su quello verticale, i punti formano una retta. Per esempio, con la regola precedente, agli ingressi 0, 5 e 10 corrispondono le previsioni 90, 102,5 e 115.
+
+La retta rappresenta questa proprietà della regola: **a ogni aumento uguale dell’ingresso corrisponde sempre lo stesso aumento della previsione**. Ogni 5 grammi in più aggiungono 12,5 calorie, ovunque ci troviamo. Se la relazione nei dati cambia comportamento, questa regola rigida potrebbe non descriverla bene. Nella prossima lezione vedremo come ottenere regole più flessibili.
+
 # Più ingressi
 
 Il dataset *80 Cereals* contiene molte altre feature oltre a `'sugars'`. E se volessimo estendere il modello per includere, per esempio, il contenuto di fibre o proteine? È abbastanza semplice: aggiungiamo altre connessioni in ingresso al neurone, una per ogni feature aggiuntiva. Per trovare l’uscita, moltiplichiamo ciascun ingresso per il peso della sua connessione e sommiamo tutti i contributi.
@@ -62,6 +79,12 @@ Il dataset *80 Cereals* contiene molte altre feature oltre a `'sugars'`. E se vo
 </figure>
 
 La formula di questo neurone sarebbe $y = w_0 x_0 + w_1 x_1 + w_2 x_2 + b$. Un’unità lineare con due ingressi si adatta a un piano; con più di due ingressi si adatta a un iperpiano.
+
+Con due ingressi, per esempio zuccheri $x_1$ e fibre $x_2$, un possibile calcolo è $y = 2x_1 - x_2 + 90$. Per 5 grammi di zucchero e 3 di fibre la previsione è $2 \times 5 - 3 + 90 = 97$. Ogni ingresso ha il proprio peso; il bias è uno per neurone. I pesi scelti servono soltanto a illustrare il calcolo.
+
+Se teniamo ferme le fibre e aumentiamo lo zucchero di un grammo, la previsione cresce sempre di 2; se teniamo fermo lo zucchero e aumentiamo le fibre di un grammo, diminuisce sempre di 1. Anche con più ingressi la regola mantiene quindi un comportamento rigido.
+
+Possiamo rappresentare le due feature su due assi e la previsione su un terzo: l’insieme delle previsioni forma un **piano**. Con più ingressi si parla di **iperpiano**: anche in questo caso il contributo di ogni ingresso segue un coefficiente fisso.
 
 # Unità lineari in Keras
 
@@ -81,15 +104,23 @@ Ora questo modello è pronto per essere addestrato sui dati di training!
 >
 > Keras usa una lista per consentire anche dataset più complessi. Le immagini, per esempio, potrebbero richiedere tre dimensioni: `[height, width, channels]`, cioè altezza, larghezza e canali.
 
+Nel codice sopra, `Sequential` descrive una sequenza di strati; qui ne contiene uno solo. `Dense(units=1, input_shape=[3])` crea un neurone che riceve tre numeri per esempio e restituisce un numero. Avrà quindi tre pesi, uno per feature, e un bias. L’ordine delle feature nei dati deve restare coerente tra addestramento e previsione.
+
+Definire il modello non significa averlo addestrato: a questo punto non ha ancora imparato la relazione dai dati. `input_shape=[3]` descrive le tre feature di **un esempio**, non il numero di righe della tabella.
+
 # Ora tocca a te
 
 [**Definisci un modello lineare**](#$NEXT_NOTEBOOK_URL$) per il dataset *Red Wine Quality*.
 @@ tut2:0
 # Introduzione
 
-In questa lezione vedremo come costruire reti neurali capaci di apprendere le relazioni complesse per le quali le reti profonde sono famose.
+In questa lezione vedremo come costruire reti neurali capaci di apprendere relazioni complesse. Partiremo dai limiti di un singolo neurone, poi seguiremo i calcoli attraverso una rete.
 
 L’idea fondamentale è la *modularità*: costruire una rete complessa a partire da unità funzionali più semplici. Abbiamo visto come un’unità lineare calcola una funzione lineare; ora vedremo come combinare e modificare queste singole unità per modellare relazioni più complesse.
+
+Una regola lineare può essere sufficiente per alcuni problemi, ma non per tutti. Supponiamo di voler prevedere il consumo di carburante di un’automobile, espresso in litri ogni 100 chilometri, conoscendo la sua velocità in km/h. Per illustrare il problema immaginiamo una regola inventata: il consumo previsto rimane costante fino a 50 km/h e poi aumenta. La **pendenza** indica di quanto varia il consumo previsto quando la velocità aumenta: una retta ha la stessa pendenza in tutti i suoi punti. Per rappresentare la regola inventata serve una pendenza che cambi dopo i 50 km/h.
+
+Per descrivere una relazione come questa serve una regola capace di cambiare pendenza. La flessibilità del modello va poi valutata sui dati: vedremo nelle prossime lezioni come verificare le previsioni su esempi nuovi.
 
 # Strati
 
@@ -100,11 +131,26 @@ Le reti neurali organizzano normalmente i neuroni in **strati**, o *layer*. Riun
 <figcaption><center>Uno strato dense di due unità lineari che ricevono due ingressi e un bias.</center></figcaption>
 </figure>
 
-Puoi pensare a ciascuno strato come a una trasformazione relativamente semplice. Attraverso una sequenza profonda di strati, la rete può trasformare gli ingressi in modi sempre più complessi. In una rete ben addestrata, ciascuno strato è una trasformazione che ci avvicina un po’ di più alla soluzione.
+Ogni strato calcola nuovi valori a partire dai propri ingressi. Questi valori possono diventare gli ingressi dello strato successivo; una sequenza di strati permette quindi di combinare più calcoli.
+
+Supponiamo che uno strato riceva due numeri, $x_1=2$ e $x_2=3$, e contenga due neuroni. Ogni neurone riceve **entrambi** gli ingressi, ma ha pesi e bias propri. Per esempio:
+
+- neurone A: $1x_1 + 2x_2 + 0 = 1 \times 2 + 2 \times 3 = 8$;
+- neurone B: $-1x_1 + 1x_2 + 1 = -2 + 3 + 1 = 2$.
+
+Lo strato restituisce quindi i due numeri `[8, 2]`. Se segue un altro strato, questi diventano i suoi ingressi. Si dice **dense** o completamente connesso perché ogni neurone dello strato riceve tutte le uscite dello strato precedente. Il numero di neuroni determina il numero di valori prodotti dallo strato, non il numero di esempi nel dataset.
+
+Questi risultati intermedi sono una **trasformazione**: numeri calcolati a partire dagli ingressi. La loro utilità dipende da come contribuiscono, insieme, alla previsione finale.
 
 > **Molti tipi di strati**
 >
 > In Keras, «strato» è un concetto molto generale. Uno strato può essere essenzialmente qualsiasi tipo di *trasformazione dei dati*. Molti strati, come quelli [convoluzionali](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D) e [ricorrenti](https://www.tensorflow.org/api_docs/python/tf/keras/layers/RNN), trasformano i dati usando neuroni e si distinguono soprattutto per lo schema delle connessioni. Altri servono per la [costruzione delle feature](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding) o semplicemente per [operazioni aritmetiche](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Add). C’è un intero mondo di strati da scoprire: [esplorali](https://www.tensorflow.org/api_docs/python/tf/keras/layers)!
+
+Consideriamo due strati con un neurone lineare ciascuno, come quelli appena descritti. Il primo calcola $h = 2x + 1$; il secondo prende $h$ e calcola $y = 3h + 4$. Sostituendo il primo calcolo nel secondo otteniamo:
+
+$$y = 3(2x + 1) + 4 = 6x + 7.$$
+
+È ancora una regola della forma $wx+b$: per ogni aumento di 1 di $x$, la previsione aumenta sempre di 6. Anche con più neuroni e ingressi, comporre soltanto calcoli di questo tipo equivale a un’unica trasformazione lineare con bias. Aggiungere strati da soli non dà la flessibilità necessaria a cambiare comportamento nelle diverse zone degli ingressi.
 
 # La funzione di attivazione
 
@@ -115,15 +161,25 @@ Due strati dense senza nulla in mezzo, però, non sono migliori di un unico stra
 <figcaption><center>Senza funzioni di attivazione, le reti neurali possono apprendere soltanto relazioni lineari. Per adattarsi a delle curve occorrono funzioni di attivazione.</center></figcaption>
 </figure>
 
-Una **funzione di attivazione** è semplicemente una funzione applicata a ciascuna uscita di uno strato, cioè alle sue *attivazioni*. La più comune è la funzione *rettificatrice* $max(0, x)$.
+Una **funzione di attivazione** è una regola che si applica al risultato del calcolo di un neurone per ottenere la sua uscita. Una funzione molto usata è la **ReLU**, detta anche funzione rettificatrice: $\max(0, x)$. Restituisce il maggiore tra zero e il valore $x$ ricevuto.
 
 <figure style="padding: 1em;">
 <img src="https://storage.googleapis.com/kaggle-media/learn/images/aeIyAlF.png" width="400" alt="Grafico della funzione rettificatrice: y=x per x>0 e y=0 per x<0, con una forma a gomito.">
 </figure>
 
-Il grafico della funzione rettificatrice è una retta la cui parte negativa è stata «rettificata» a zero. Applicandola alle uscite di un neurone, introduciamo una *piega* nei dati e ci allontaniamo dalle semplici rette.
+Il grafico della funzione rettificatrice segue la retta $y=x$ per gli ingressi positivi e vale zero per quelli negativi. Nel punto zero cambia pendenza: questa è la sua *piega*. Applicandola al risultato di un neurone possiamo costruire regole il cui comportamento cambia a seconda dell’ingresso.
 
-Associando il rettificatore a un’unità lineare otteniamo una **rectified linear unit**, cioè un’unità lineare rettificata, o **ReLU**. Per questo è comune chiamare il rettificatore «funzione ReLU». Applicare l’attivazione ReLU a un’unità lineare significa che l’uscita diventa `max(0, w * x + b)`, rappresentabile così:
+La ReLU prende il risultato del calcolo di un neurone e restituisce zero se è negativo; altrimenti restituisce il numero stesso. Per esempio, `ReLU(-3) = 0`, `ReLU(0) = 0` e `ReLU(4) = 4`.
+
+Torniamo all’esempio dell’automobile: $v$ è la sua velocità in km/h e vogliamo prevedere il consumo di carburante in litri ogni 100 km. Definiamo $h = \mathrm{ReLU}(v - 50)$. A 30 km/h, $h=0$; a 50, $h=0$; a 70, $h=20$. Possiamo poi usare $h$ in una previsione:
+
+$$\text{consumo previsto} = 5 + 0{,}1h.$$
+
+Fino a 50 km/h la previsione è di 5 litri ogni 100 km; sopra i 50 km/h aumenta di 0,1 litri ogni 100 km per ogni km/h in più. Il suo grafico è piatto e poi sale: il cambio di pendenza è la «piega». La ReLU ha permesso di costruire una regola che si comporta diversamente nelle due zone. Questa regola inventata serve a illustrare il calcolo.
+
+In una rete reale i pesi e i bias determinano dove e come il comportamento cambia; vengono regolati durante l’addestramento. Più neuroni possono combinare diversi contributi e produrre relazioni più articolate.
+
+Il nome **ReLU** deriva da *rectified linear unit*, cioè unità lineare rettificata. Applicare la ReLU al risultato di un’unità lineare significa calcolare prima `w * x + b` e poi prendere il maggiore tra quel risultato e zero. L’uscita diventa quindi `max(0, w * x + b)`, rappresentabile così:
 
 <figure style="padding: 1em;">
 <img src="https://storage.googleapis.com/kaggle-media/learn/images/eFry7Yu.png" width="250" alt="Schema di una ReLU: simile a un’unità lineare, ma con un gomito al posto del simbolo più.">
@@ -139,7 +195,9 @@ Ora che abbiamo introdotto la non linearità, vediamo come sovrapporre gli strat
 <figcaption><center>Una sequenza di strati dense forma una rete «completamente connessa».</center></figcaption>
 </figure>
 
-Gli strati che precedono quello di uscita sono talvolta detti **nascosti**, perché non ne osserviamo mai direttamente le uscite.
+Gli strati che precedono quello di uscita sono detti **nascosti**: producono valori intermedi, invece della previsione finale.
+
+Ogni passaggio calcola una nuova rappresentazione degli ingressi. Durante l’addestramento i parametri di tutti gli strati vengono regolati insieme in base all’errore della previsione finale.
 
 Nota che lo strato finale, quello di uscita, è un’unità lineare: non ha quindi una funzione di attivazione. Questo rende la rete adatta a un compito di regressione, nel quale vogliamo prevedere un valore numerico arbitrario. Altri compiti, come la classificazione, possono richiedere una funzione di attivazione sull’uscita.
 
@@ -148,6 +206,8 @@ Nota che lo strato finale, quello di uscita, è un’unità lineare: non ha quin
 Il modello `Sequential` che stiamo usando collega una lista di strati nell’ordine dal primo all’ultimo: il primo riceve gli ingressi, l’ultimo produce l’uscita. Il codice seguente crea il modello della figura:
 @@ tut2:3
 Assicurati di passare tutti gli strati insieme in una lista, come `[layer, layer, layer, ...]`, anziché come argomenti separati. Per aggiungere una funzione di attivazione a uno strato, basta specificarne il nome nell’argomento `activation`.
+
+Nel codice sopra, il primo `Dense` riceve due feature (`input_shape=[2]`) e produce quattro valori (`units=4`), applicando ReLU a ciascuno. Il secondo riceve quei quattro valori e ne produce tre, sempre con ReLU. L’ultimo riceve i tre risultati e produce un solo numero (`units=1`), senza attivazione esplicita: è la previsione. `Sequential` collega gli strati nell’ordine in cui sono elencati. Definire l’architettura non equivale ancora ad addestrarla.
 
 # Ora tocca a te
 

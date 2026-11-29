@@ -810,24 +810,24 @@
       "track": "deep_learning_intro",
       "cell": "tut1:0",
       "source_words": 475,
-      "translation_words": 462,
-      "word_ratio": 0.973,
+      "translation_words": 722,
+      "word_ratio": 1.52,
       "errors": []
     },
     {
       "track": "deep_learning_intro",
       "cell": "tut1:1",
       "source_words": 314,
-      "translation_words": 298,
-      "word_ratio": 0.949,
+      "translation_words": 545,
+      "word_ratio": 1.736,
       "errors": []
     },
     {
       "track": "deep_learning_intro",
       "cell": "tut1:3",
       "source_words": 148,
-      "translation_words": 137,
-      "word_ratio": 0.926,
+      "translation_words": 221,
+      "word_ratio": 1.493,
       "errors": []
     },
     {
@@ -898,24 +898,24 @@
       "track": "deep_learning_intro",
       "cell": "tut2:0",
       "source_words": 449,
-      "translation_words": 401,
-      "word_ratio": 0.893,
+      "translation_words": 975,
+      "word_ratio": 2.171,
       "errors": []
     },
     {
       "track": "deep_learning_intro",
       "cell": "tut2:1",
       "source_words": 139,
-      "translation_words": 134,
-      "word_ratio": 0.964,
+      "translation_words": 157,
+      "word_ratio": 1.129,
       "errors": []
     },
     {
       "track": "deep_learning_intro",
       "cell": "tut2:3",
       "source_words": 51,
-      "translation_words": 49,
-      "word_ratio": 0.961,
+      "translation_words": 114,
+      "word_ratio": 2.235,
       "errors": []
     },
     {

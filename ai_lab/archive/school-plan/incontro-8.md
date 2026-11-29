@@ -1,6 +1,6 @@
 # Incontro 8 · Completare e presentare i progetti
 
-**Durata: 120 minuti.** Programma originale AI Lab. [Torna agli otto incontri](percorso.html).
+**Durata: 120 minuti.** Programma originale. [Torna agli otto incontri](percorso.html).
 
 ## Obiettivi
 

@@ -478,10 +478,6 @@ def build(output, development=False):
                         apply_adaptation(cell, adaptations[key], 'it', key)
                         apply_adaptation(original.cells[i], adaptations[key], 'en', key)
             original, _ = OriginalPreprocessor().preprocess(original, make_resources(entry, entries))
-            if any(key.startswith(entry['stem'] + ':') for key in adaptations):
-                original.cells.insert(0, nbformat.v4.new_markdown_cell(
-                    '> **AI Lab:** this notebook contains adapted explanations. The course page links to the unmodified Kaggle original.',
-                    id='ai-lab-adaptation-notice'))
             nb, _ = ItalianPreprocessor().preprocess(nb, make_resources(entry, entries))
             nb.nbformat_minor = 5
             nb.metadata = {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
@@ -492,8 +488,6 @@ def build(output, development=False):
             intro = f"# {entry['title']}\n\n"
             if not is_core(entry):
                 intro += '> **Nota didattica — materiale aggiuntivo.** ' + status_text(entry) + '\n\n'
-            if any(key.startswith(entry['stem'] + ':') for key in adaptations):
-                intro += '> **AI Lab:** questo notebook contiene spiegazioni adattate. Il collegamento alla fonte permette di consultare l’originale Kaggle.\n\n'
             nb.cells.insert(0, nbformat.v4.new_markdown_cell(intro, id='ai-lab-context'))
             if not entry['historical'] and not entry['special']:
                 nb.cells.insert(1, nbformat.v4.new_markdown_cell('## Preparazione\n\nEsegui questa cella prima della lezione. Mantieni il notebook nella cartella del pacchetto studenti.', id='ai-lab-local-guide'))

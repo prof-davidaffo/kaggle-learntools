@@ -1,4 +1,4 @@
-"""Course metadata authored for AI Lab; source order comes from Kaggle metadata."""
+"""Course metadata for the course; source order comes from Kaggle metadata."""
 TRACKS = {
     'machine_learning': {
         'title': 'Introduzione al Machine Learning', 'short': 'Machine Learning',

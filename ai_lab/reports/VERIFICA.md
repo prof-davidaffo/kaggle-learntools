@@ -2,7 +2,7 @@
 
 ## Sito e materiali
 
-Build completata: **63 pagine**, delle quali **47 pagine notebook Kaggle**, e **60 notebook scaricabili** (47 tradotti, 12 aggiuntivi AI Lab e il ripasso Python). Tutte le 307 celle Markdown delle sorgenti esaminate hanno una traduzione adattata. I video esterni non sono stati tradotti.
+Build completata: **63 pagine**, delle quali **47 pagine notebook Kaggle**, e **60 notebook scaricabili** (47 tradotti, 12 aggiuntivi e il ripasso Python). Tutte le 307 celle Markdown delle sorgenti esaminate hanno una traduzione adattata. I video esterni non sono stati tradotti.
 
 Controllo statico: **3608 riferimenti locali** esaminati, nessun collegamento o frammento mancante. Indice di ricerca: 63 voci. Schemi notebook, hash dei sorgenti e integrità ZIP studenti verificati. Nessuna modifica ai file originali nelle directory `notebooks` e `learntools`, né alla licenza Kaggle.
 

@@ -1,4 +1,4 @@
-# Pubblicare AI Lab su GitHub Pages
+# Pubblicare il corso su GitHub Pages
 
 Indirizzo configurato: **https://prof-davidaffo.github.io/kaggle-learntools/**.
 
@@ -52,7 +52,7 @@ Rivedi l'elenco: deve includere sorgenti del sito, traduzioni, notebook studenti
 Quando hai approvato il contenuto e completato il riscontro sui dati:
 
 ```sh
-git commit -m "Add Italian AI Lab course and GitHub Pages workflow"
+git commit -m "Add Italian course and GitHub Pages workflow"
 git push origin master
 ```
 
@@ -69,7 +69,7 @@ Il workflow dichiara già i permessi necessari: `contents: read` per la build, `
 
 ## 5. Prima pubblicazione
 
-1. Apri [Actions → AI Lab — build e GitHub Pages](https://github.com/prof-davidaffo/kaggle-learntools/actions/workflows/ai-lab-pages.yml).
+1. Apri [Actions → Corso — build e GitHub Pages](https://github.com/prof-davidaffo/kaggle-learntools/actions/workflows/ai-lab-pages.yml).
 2. Apri l’esecuzione avviata dal push su `master`. L'artefatto **ai-lab-static-site** contiene il sito pronto; **ai-lab-verification** contiene il rapporto dei controlli.
 3. Attendi il completamento dei job **build**, **colab-checks** e **deploy**. Se è prevista una revisione dell'ambiente, approvala dalla pagina dell'esecuzione.
 4. Apri l'URL mostrato dal job deploy: **https://prof-davidaffo.github.io/kaggle-learntools/**. Controlla anche ricerca, una lezione e un download.

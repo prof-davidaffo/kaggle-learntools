@@ -30,4 +30,4 @@ La rete dell'esecutore resta indisponibile anche dopo il clone effettuato dall'u
 
 ## Licenze
 
-Apache-2.0 nel LICENSE originale: conservarlo insieme agli avvisi e identificare i file modificati/tradotti. Non risultano file NOTICE nella copia analizzata. Dataset, pesi e immagini esterni non acquisiscono automaticamente la licenza del codice: non ridistribuirli senza verifica. Conservare URL e attribuzioni nei materiali e segnalare la dipendenza dalla rete. I nuovi materiali sono identificati come originali AI Lab; soluzioni in un repository pubblico sono pubbliche.
+Apache-2.0 nel LICENSE originale: conservarlo insieme agli avvisi e identificare i file modificati/tradotti. Non risultano file NOTICE nella copia analizzata. Dataset, pesi e immagini esterni non acquisiscono automaticamente la licenza del codice: non ridistribuirli senza verifica. Conservare URL e attribuzioni nei materiali e segnalare la dipendenza dalla rete. I nuovi materiali sono identificati come originali scolastici; soluzioni in un repository pubblico sono pubbliche.

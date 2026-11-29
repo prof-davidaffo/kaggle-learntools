@@ -1,6 +1,6 @@
-# Introduzione al Machine Learning e al Deep Learning · AI Lab
+# Introduzione al Machine Learning e al Deep Learning
 
-Traduzione italiana e riorganizzazione didattica dei corsi originali Kaggle Learn per la scuola secondaria di secondo grado, a cura del progetto indipendente AI Lab. Il percorso principale conserva integralmente **lezioni, esercizi e dataset originali Kaggle**; la riorganizzazione riguarda presentazione, navigazione e accesso ai materiali. I laboratori AI Lab aggiuntivi sono identificati e separati. Non è una piattaforma ufficiale Kaggle.
+Traduzione italiana e riorganizzazione didattica dei corsi originali Kaggle Learn per la scuola secondaria di secondo grado. Il percorso principale conserva integralmente **lezioni, esercizi e dataset originali Kaggle**; la riorganizzazione riguarda presentazione, navigazione e accesso ai materiali. I laboratori aggiuntivi sono identificati e separati. Non è una piattaforma ufficiale Kaggle.
 
 ## Stato e materiali
 
@@ -12,10 +12,10 @@ Traduzione italiana e riorganizzazione didattica dei corsi originali Kaggle Lear
 - Traduzione integrale delle 307 celle Markdown dei 47 notebook Kaggle: spiegazioni, esempi, domande, consegne, didascalie e approfondimenti sono conservati nello stesso ordine degli originali versionati. Le precedenti sintesi sono state sostituite. I commenti didattici nel codice sono tradotti; istruzioni Python e identificatori restano invariati. Il preprocessor Kaggle è riutilizzato. I video esterni non sono tradotti né ricostruiti.
 - Per chiarire l'esempio dei cereali, la build applica un adattamento puntuale in entrambe le lingue da `content/adaptations/deep_learning_intro.json`; la pagina e i notebook interessati lo segnalano. La copia inglese adattata è scaricabile, mentre gli originali Kaggle restano invariati in `notebooks/<corso>/raw` e sono collegati dal sito.
 - Le 51 immagini e animazioni dei notebook sorgente sono conservate in `assets/kaggle-images/`; `manifest.json` registra URL di origine, dimensione e SHA-256. Le pagine usano i file locali, i notebook scaricabili e Colab incorporano le immagini e il pacchetto studenti include anche i file separati. La build verifica inventario e integrità senza scaricare nulla. Le condizioni specifiche delle immagini restano da verificare separatamente dalla licenza del codice.
-- I due corsi originali completi, con 7 moduli ML e 6 moduli DL, ricerca locale, temi chiaro/scuro, formule KaTeX locali e download. Altri sorgenti recuperati e attività AI Lab restano nei materiali aggiuntivi.
+- I due corsi originali completi, con 7 moduli ML e 6 moduli DL, ricerca locale, temi chiaro/scuro, formule KaTeX locali e download. Altri sorgenti recuperati e attività restano nei materiali aggiuntivi.
 - Pacchetto studenti ZIP con notebook tradotti, `learntools` originale e strumenti di acquisizione dei dati.
 - I nove CSV principali sono stati importati dagli archivi forniti dal docente in `data/`. Sono presenti in `ai_lab/input`, nel sito generato e nel pacchetto studenti. Il download dal terminale resta impedito dalla rete, ma i file locali sono disponibili.
-- Il componente locale AI Lab traduce etichette, suggerimenti e spiegazioni dei due corsi introduttivi; la diagnostica tecnica dei controlli resta originale. L’esecuzione completa con i dataset resta da completare.
+- Il componente locale traduce etichette, suggerimenti e spiegazioni dei due corsi introduttivi; la diagnostica tecnica dei controlli resta originale. L’esecuzione completa con i dataset resta da completare.
 - 26 notebook per Colab (ripasso Python, 13 notebook ML e 12 DL), con link diretti alle 12 esercitazioni, caricamento automatico dei CSV e adattatore dei controlli Keras. La sessione autenticata remota non è stata eseguita qui.
 - Nessun push, modifica delle impostazioni o pubblicazione effettuati.
 
@@ -159,7 +159,7 @@ I CSV importati non sono esclusi da Git: la struttura è pronta a versionarli. I
 
 ## Contenuti e aggiornamenti
 
-Le traduzioni in `content/it/<track>.txt` sono divise da marcatori `@@ nome_notebook:indice_cella`. Traduci integralmente ogni cella del sorgente: non riassumere, accorpare spiegazioni o sostituire esempi e domande con una sintesi. Conserva gerarchia dei titoli, formule, figure con didascalie, collegamenti, codice e consegne nella posizione originale. Eventuali chiarimenti didattici o aggiornamenti dell’ambiente vanno in note esplicitamente marcate **AI Lab**, separate dalla traduzione. Il riferimento è il commit registrato in `reports/inventory.json`, non una versione online successiva.
+Le traduzioni in `content/it/<track>.txt` sono divise da marcatori `@@ nome_notebook:indice_cella`. Traduci integralmente ogni cella del sorgente: non riassumere, accorpare spiegazioni o sostituire esempi e domande con una sintesi. Conserva gerarchia dei titoli, formule, figure con didascalie, collegamenti, codice e consegne nella posizione originale. Integra i chiarimenti didattici direttamente nel testo della lezione, mantenendo una sequenza coerente; non presentarli come approfondimenti separati salvo richiesta esplicita. Non usare «AI Lab» come nome o marchio nei contenuti. Il riferimento è il commit registrato in `reports/inventory.json`, non una versione online successiva.
 
 Variabili, funzioni, API e docstring restano in inglese. I commenti didattici sono tradotti durante la build tramite `localization/comments.it.json` e `tools/code_translation.py`, anche nei blocchi Python del testo. La trasformazione confronta i token prima e dopo ed esclude modifiche al codice eseguibile. Gli esempi di codice commentati e le direttive del generatore restano codice.
 
@@ -167,7 +167,7 @@ La build usa `tools/translation_checks.py` per confrontare ogni cella con l’or
 
 Per modificare titolo, sottotitolo, docente e URL cambia `config.json`. Il programma principale segue integralmente i due corsi Kaggle; il precedente piano di otto incontri è conservato soltanto in `archive/school-plan` e non viene pubblicato. Le altre guide sono Markdown in `content/school`. I notebook aggiuntivi sono generati da `tools/school_notebooks.py`; modifica il generatore per evitare di perdere interventi alla rigenerazione.
 
-Per aggiornare Kaggle, prima conserva le modifiche locali. Recupera upstream in modo non distruttivo, confronta sorgenti e metadati, esegui `python ai_lab/tools/inventory.py` per vedere file nuovi, rimossi o cambiati, rivedi le traduzioni interessate e aggiorna gli hash con `python ai_lab/tools/inventory.py --update` **dopo** la revisione. Il blocco include anche metadati e preprocessor originali. La build si ferma se un hash differisce: non aggiornare semplicemente gli hash per aggirare il controllo. Non lanciare `prepare_push.py` sugli originali: chiama una pulizia dei file. Il generatore AI Lab usa il preprocessor su copie in memoria.
+Per aggiornare Kaggle, prima conserva le modifiche locali. Recupera upstream in modo non distruttivo, confronta sorgenti e metadati, esegui `python ai_lab/tools/inventory.py` per vedere file nuovi, rimossi o cambiati, rivedi le traduzioni interessate e aggiorna gli hash con `python ai_lab/tools/inventory.py --update` **dopo** la revisione. Il blocco include anche metadati e preprocessor originali. La build si ferma se un hash differisce: non aggiornare semplicemente gli hash per aggirare il controllo. Non lanciare `prepare_push.py` sugli originali: chiama una pulizia dei file. Il generatore del sito usa il preprocessor su copie in memoria.
 
 Per aggiungere un corso aggiorna `tools/catalog.py`, inventario, traduzioni e ordine dei metadati. Per aggiungere una guida basta un Markdown in `content/school`; collega la pagina nel catalogo o nella navigazione.
 
@@ -185,7 +185,7 @@ La [guida operativa alla pubblicazione](PUBBLICAZIONE.md) contiene i comandi per
 
 Il workflow **compila, controlla e pubblica automaticamente a ogni push su `master`**. Le pull request sui percorsi configurati eseguono build e controlli. Il deploy parte soltanto quando build e controlli Colab/Keras terminano con successo.
 
-Per la configurazione iniziale seleziona **GitHub Actions** in **Settings → Pages → Build and deployment → Source**, consenti le Actions e il branch `master` nell’ambiente `github-pages`. Per gli aggiornamenti basta il push su `master`: controlla i job in **Actions → AI Lab — build e GitHub Pages**. L’URL previsto è `https://prof-davidaffo.github.io/kaggle-learntools/`.
+Per la configurazione iniziale seleziona **GitHub Actions** in **Settings → Pages → Build and deployment → Source**, consenti le Actions e il branch `master` nell’ambiente `github-pages`. Per gli aggiornamenti basta il push su `master`: controlla i job in **Actions → Corso — build e GitHub Pages**. L’URL previsto è `https://prof-davidaffo.github.io/kaggle-learntools/`.
 
 Resta disponibile l’avvio manuale con **Run workflow**: `publish=true` pubblica il sito, `publish=false` esegue soltanto build e controlli.
 

@@ -191,7 +191,7 @@ def generate():
             notebook_section = 'Usa lo starter del [progetto scelto](progetti.html), con preferenza per il [progetto Iowa](progetto-iowa.html) se vuoi restare sui dati del corso. I notebook aggiuntivi di preparazione e presentazione sono strumenti di supporto.'
         text = f'''# Incontro {number} · {meeting['title']}
 
-**Durata: 120 minuti.** Programma originale AI Lab. [Torna agli otto incontri](percorso.html).
+**Durata: 120 minuti.** Programma originale. [Torna agli otto incontri](percorso.html).
 
 ## Obiettivi
 

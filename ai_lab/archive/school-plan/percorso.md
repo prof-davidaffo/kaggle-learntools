@@ -1,10 +1,10 @@
 # Il percorso scolastico di 16 ore
 
-Otto incontri da **120 minuti**, soprattutto pratici. Il percorso è materiale originale **AI Lab**: seleziona lezioni Kaggle ma non coincide con il programma originale. Destinatari: studenti delle superiori con Python di base. Lavora individualmente o in coppia, conservando un diario degli esperimenti.
+Otto incontri da **120 minuti**, soprattutto pratici. Il percorso è materiale originale scolastico: seleziona lezioni Kaggle ma non coincide con il programma originale. Destinatari: studenti delle superiori con Python di base. Lavora individualmente o in coppia, conservando un diario degli esperimenti.
 
 ## Prima di iniziare
 
-Il docente prepara Python e Jupyter sui computer, prova i notebook e scarica i materiali. Il percorso principale usa i notebook Kaggle tradotti e i dataset originali **Melbourne, Iowa e DL Course Data**. Segui la [preparazione dei dati](dataset.html) e usa l’ambiente dedicato ai controlli Keras originali. I laboratori AI Lab con dati sintetici sono soltanto approfondimenti aggiuntivi. TensorFlow va preparato prima degli incontri sulle reti. Non dedicare le due ore a risolvere installazioni.
+Il docente prepara Python e Jupyter sui computer, prova i notebook e scarica i materiali. Il percorso principale usa i notebook Kaggle tradotti e i dataset originali **Melbourne, Iowa e DL Course Data**. Segui la [preparazione dei dati](dataset.html) e usa l’ambiente dedicato ai controlli Keras originali. I laboratori con dati sintetici sono soltanto approfondimenti aggiuntivi. TensorFlow va preparato prima degli incontri sulle reti. Non dedicare le due ore a risolvere installazioni.
 
 | Incontro | Tema | Risultato concreto |
 | --- | --- | --- |

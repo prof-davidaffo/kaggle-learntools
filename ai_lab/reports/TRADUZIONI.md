@@ -19,7 +19,7 @@ I conteggi escludono blocchi di codice, tag HTML e URL. Servono a documentare l‚
 - Figure nella posizione originale, didascalie e riquadri, compresi il diagramma ReLU e le spiegazioni di SGD, capacit√†, dropout e batch normalization.
 - Istruzioni complete per gli invii, anche quelle prodotte dalla macro `SUBMIT_TO_COMP`, precedentemente abbreviata dal generatore.
 
-Le note su AI Lab, Colab e materiali storici sono separate dalla traduzione. Le istruzioni sulle interfacce, le tariffe e i servizi esterni restano quelle della versione sorgente e non costituiscono una verifica del loro stato attuale. I video esterni non sono tradotti. Il capitolo Python aggiuntivo resta materiale originale AI Lab.
+Le note su Colab e materiali storici sono separate dalla traduzione. Le istruzioni sulle interfacce, le tariffe e i servizi esterni restano quelle della versione sorgente e non costituiscono una verifica del loro stato attuale. I video esterni non sono tradotti. Il capitolo Python aggiuntivo resta materiale originale scolastico.
 
 ## Verifiche
 

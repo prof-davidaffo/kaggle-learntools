@@ -1,6 +1,6 @@
 # Incontro 7 · Addestrare il modello e usarlo
 
-**Durata: 120 minuti.** Programma originale AI Lab. [Torna agli otto incontri](percorso.html).
+**Durata: 120 minuti.** Programma originale. [Torna agli otto incontri](percorso.html).
 
 ## Obiettivi
 
