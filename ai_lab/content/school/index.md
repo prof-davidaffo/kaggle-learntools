@@ -8,7 +8,7 @@ Il sito è una rielaborazione didattica indipendente e non è un’edizione uffi
 
 Il corso presuppone conoscenze di base di programmazione. Segui i materiali in questo ordine:
 
-1. Inizia con le lezioni Microsoft: [Introduzione al machine learning](microsoft-intro-ml.html) e [Storia del machine learning](microsoft-storia-ml.html).
+1. Inizia con le lezioni Microsoft: [Introduzione all’intelligenza artificiale](microsoft-intro-ml.html) e [Storia dell’intelligenza artificiale](microsoft-storia-ml.html).
 2. Se non conosci Python, continua con [Python per il corso](python.html).
 3. Segui [Introduzione al Machine Learning](corsi/machine_learning/tut1.html), completando lezioni ed esercizi.
 4. Dopo aver completato il primo corso, prosegui con [Introduzione al Deep Learning](corsi/deep_learning_intro/tut1.html).
@@ -21,8 +21,8 @@ Il percorso comincia con le lezioni introduttive e prosegue con i due corsi prat
 
 | Capitolo | Argomenti principali |
 | --- | --- |
-| [Introduzione al machine learning](microsoft-intro-ml.html) | Dati, modelli e previsioni; rapporti tra IA, machine learning e deep learning |
-| [Storia del machine learning e dell’IA](microsoft-storia-ml.html) | Turing, primi sistemi, deep learning, IA generativa e Transformer |
+| [Introduzione all’intelligenza artificiale](microsoft-intro-ml.html) | IA, sistemi generativi, machine learning e deep learning; dati e modelli |
+| [Storia dell’intelligenza artificiale](microsoft-storia-ml.html) | Turing, primi sistemi, deep learning, IA generativa e Transformer |
 | [Python per il corso](python.html) | Ripasso della sintassi Python per chi conosce già le basi della programmazione |
 
 ### 1. Introduzione al Machine Learning

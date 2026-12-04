@@ -617,7 +617,7 @@ def shell(page, title, body, section, entries, css_versions):
     body = re.sub(r'(<a\b[^>]*\bhref="https://colab\.research\.google\.com/[^"]*")',
                   r'\1 target="_blank" rel="noopener noreferrer"', body)
     nav = '<details open><summary>Introduzione</summary>'
-    for key,label in [('index.html','Panoramica'),('microsoft-intro-ml.html','Microsoft · Introduzione al ML'),('microsoft-storia-ml.html','Microsoft · Storia del ML'),('python.html','Python per il corso')]:
+    for key,label in [('index.html','Panoramica'),('microsoft-intro-ml.html','Introduzione all’IA'),('microsoft-storia-ml.html','Storia dell’IA'),('python.html','Python per il corso')]:
         nav += f'<a {"aria-current=page" if key==page else ""} href="{rel(key)}">{label}</a>'
     nav += '</details>'
     for track, setting in TRACKS.items():
